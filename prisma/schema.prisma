@@ -1,0 +1,44 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id            String   @id @default(cuid())
+  username      String   @unique
+  email         String?  @unique
+  passwordHash  String
+  age           Int
+  contentRating String   // "teen" | "adult"
+  deviceProfile String?  // JSON string: { deviceType, gpu, ram, processor, storage, os, deviceTier }
+  preferences   String?  // JSON string: { genres, playMode, sessionLength }
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Game {
+  id           String  @id @default(cuid())
+  title        String
+  description  String
+  genres       String  // JSON array string: ["Action","RPG"]
+  rating       String  // "E" | "E10+" | "T" | "M"
+  platforms    String  // JSON array string: ["PC","Mobile","Console"]
+  minSpecs     String  // JSON string: { gpu, ram, processor, storage }
+  recSpecs     String  // JSON string: { gpu, ram, processor, storage }
+  videoUrl     String?
+  thumbnailUrl String
+  screenshots  String  // JSON array string of image URLs
+  price        Float   @default(0)
+  purchaseUrl  String?
+  downloadUrl  String?
+  playMode     String  // "online" | "offline" | "both"
+  publisher    String
+  releaseYear  Int
+  isFeatured   Boolean @default(false)
+}
